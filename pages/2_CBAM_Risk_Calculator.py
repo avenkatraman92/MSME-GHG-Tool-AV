@@ -1055,7 +1055,7 @@ else:
         )
         production_vol = st.number_input(
             f"Total Annual Production / Output ({unit})",
-            min_value=0.01, step=100.0, value=volume,
+            min_value=0.01, step=100.0, value=max(volume, 0.01),
         )
 
     scope1 = sum(qty * FUEL_FACTORS[f] for f, qty in fuel_inputs.items())
